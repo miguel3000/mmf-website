@@ -70,6 +70,38 @@ export default function PortfolioPage() {
           </Link>
         </div>
       </section>
+
+      <section className="max-w-6xl mx-auto px-6 pb-24">
+        <div className="border-t border-border dark:border-white/10 pt-16">
+          <h2 className="font-heading text-3xl sm:text-4xl tracking-wider text-primary dark:text-white/90 mb-4">
+            {t("webdev.title")}
+          </h2>
+          <p className="text-secondary dark:text-white/50 text-sm mb-8">
+            {t("webdev.description")}
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            {(["etalux", "pjprofessionals", "pouleposition"] as const).map((key) => (
+              <a
+                key={key}
+                href={t(`webdev.sites.${key}.url`)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group block p-6 border border-border dark:border-white/10 rounded-lg hover:border-secondary dark:hover:border-white/30 transition-colors"
+              >
+                <span className="font-heading text-xl tracking-wider text-primary dark:text-white/90 group-hover:text-secondary dark:group-hover:text-white transition-colors">
+                  {t(`webdev.sites.${key}.name`)}
+                </span>
+                <span className="block text-secondary dark:text-white/50 text-sm mt-1">
+                  {t(`webdev.sites.${key}.description`)}
+                </span>
+                <span className="block text-muted dark:text-white/30 text-xs mt-2">
+                  {t(`webdev.sites.${key}.url`).replace("https://", "")} ↗
+                </span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

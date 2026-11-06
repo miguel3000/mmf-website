@@ -8,8 +8,9 @@ Production runs on the owner's own server, **not on Vercel**.
 
 - **Server:** Contabo VPS `13.140.212.122` (SSH alias `hosting`), managed with Coolify at https://coolify.miguelm.nl.
 - **Coolify app:** project `michielmaessen`, environment `production`, app `michielmaessen`. Builds from the repo's `Dockerfile` (Next.js `output: "standalone"`), port 3000.
-- **Deploy:** commit and push to `main` (GitHub Desktop is fine). Coolify builds and deploys automatically. A code change takes about 4 to 5 minutes. A change to `package-lock.json` takes about 8, because `npm ci` reruns. Deploy logs are in Coolify, under the app's Deployments tab. Never deploy production with `vercel --prod`.
-- **Build speed depends on the Docker build cache.** In Coolify, "Inject build args to Dockerfile" is off for this app, because the extra `ARG` lines would invalidate the cache. Forced nightly Docker cleanup is off on the server, so the cache is only pruned once the disk is 80% full. Keep the `Dockerfile` layer order: lockfile and `npm ci` first, source after.
+- **Deploy:** commit and push to `main` (GitHub Desktop is fine). Coolify builds and deploys automatically in about 7 to 8 minutes. Deploy logs are in Coolify, under the app's Deployments tab. Never deploy production with `vercel --prod`.
+- **Why it isn't faster:** Coolify passes an `--add-host` for every container on its network to `docker build`. Those names include deploy timestamps, and BuildKit counts host names in the cache key, so every `RUN` step (`npm ci`, `next build`) reruns on each deploy. The cache mounts (npm cache, `.next/cache`) still help. The server disk is slow for small synced writes (about 110 per second), which mostly hurts unpacking and "Collecting build traces".
+- In Coolify, "Inject build args to Dockerfile" is off for this app, so Coolify doesn't edit the `Dockerfile`. Forced nightly Docker cleanup is off on the server, so the build cache is only pruned once the disk is 80% full.
 - **Rollback:** in Coolify, open the app's Rollback section and pick an earlier image. Or revert the commit and push.
 
 ## Environment variables
