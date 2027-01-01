@@ -33,7 +33,7 @@ export async function extractRecipeFromImage(
   const base64 = imageBuffer.toString("base64");
 
   const response = await client.messages.create({
-    model: "claude-sonnet-5-6",
+    model: "claude-sonnet-4-6",
     max_tokens: 2000,
     messages: [
       {
@@ -64,9 +64,11 @@ export async function extractRecipeFromImage(
   const text =
     response.content[0].type === "text" ? response.content[0].text : "";
 
+  console.log("Claude recipe extraction response:", text.substring(0, 500));
+
   const jsonMatch = text.match(/\{[\s\S]*\}/);
   if (!jsonMatch) {
-    throw new Error("Could not extract recipe from image");
+    throw new Error(`Could not extract recipe JSON from response: ${text.substring(0, 200)}`);
   }
 
   const data = JSON.parse(jsonMatch[0]);
