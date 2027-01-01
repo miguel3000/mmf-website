@@ -106,11 +106,22 @@ export async function POST(request: Request) {
       // Extract recipe from image using Claude Vision
       const recipe = await extractRecipeFromImage(buffer, file.type);
 
+      // Get current categories and check for duplicates
+      const categories = await getCurrentCategories();
+      const existingNames = Object.keys(categories);
+      const normalise = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
+      const normTitle = normalise(recipe.title);
+      const duplicate = existingNames.find((n) => normalise(n) === normTitle);
+      if (duplicate) {
+        return NextResponse.json(
+          { error: `Dit recept bestaat al: "${duplicate}"` },
+          { status: 409 },
+        );
+      }
+
       // Generate PDF
       const pdfBytes = await createRecipePdf(recipe);
 
-      // Get current categories and add new one
-      const categories = await getCurrentCategories();
       categories[recipe.title] = recipe.categories;
 
       // Create GitHub PR
