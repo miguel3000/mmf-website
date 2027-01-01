@@ -114,7 +114,8 @@ export async function POST(request: Request) {
       categories[recipe.title] = recipe.categories;
 
       // Create GitHub PR
-      const branch = `recipe/${recipe.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/-+$/, "")}`;
+      const slug = recipe.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/-+$/, "");
+      const branch = `recipe/${slug}-${Date.now()}`;
       const prUrl = await createRecipePr({
         title: recipe.title,
         pdfBytes,
