@@ -158,7 +158,7 @@ export default function RecipeUpload() {
           disabled={!fileName || !token || status === "uploading"}
           className="bg-primary dark:bg-white text-white dark:text-bg-dark text-xs tracking-wider px-4 py-2 rounded-lg hover:bg-secondary dark:hover:bg-white/80 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
         >
-          {status === "uploading" ? "Versturen..." : "Verstuur"}
+          {status === "uploading" ? "Verwerken..." : "Verstuur"}
         </button>
         <button
           onClick={() => { setOpen(false); setStatus("idle"); setFileName(""); setErrorMsg(""); }}
